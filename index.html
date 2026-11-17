@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TouchBridge: Tactile-Conditioned Human-to-Robot Transfer for Dexterous Manipulation</title>
+  <meta name="description" content="TouchBridge: a hardware–software co-designed framework that converts contact-rich human demonstrations into robot-domain training data using fingertip touch.">
+  <meta property="og:title" content="TouchBridge">
+  <meta property="og:description" content="Tactile-Conditioned Human-to-Robot Transfer for Dexterous Manipulation">
+  <meta property="og:image" content="https://touchbridge2026.github.io/static/images/teaser.jpg">
+  <meta property="og:url" content="https://touchbridge2026.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 字体：正文 Source Sans 3，标题 Newsreader（衬线），图注用等宽字体 -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/style.css?v=47">
+</head>
+<body>
+
+<!-- =====================================================================
+     COVER / 封面
+     ===================================================================== -->
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <!-- 会议/状态标签，不需要可以整行删掉 -->
+
+    <!-- 标题配色与 teaser 图标一致：Touch 橙色渐变，Bridge 蓝色渐变（颜色在 style.css 的 .t-touch / .t-bridge） -->
+    <h1 class="title"><span class="t-touch">Touch</span><span class="t-bridge">Bridge</span></h1>
+    <p class="subtitle">Tactile-Conditioned Human-to-Robot Transfer for Dexterous Manipulation</p>
+
+    <!-- 作者：把 href="#" 换成个人主页链接即可 -->
+    <div class="authors">
+      <span><a href="https://haozhe-zhang04.github.io">Haozhe Zhang</a><sup>1*</sup></span>
+      <span><a href="https://www.gu-zhang.com">Gu Zhang</a><sup>1*†</sup></span>
+      <span><a href="https://lvenhey.github.io">Zirui Zou</a><sup>2*</sup></span>
+      <span><a href="https://openreview.net/profile?id=%7EChen_Yuzheng1">Yuzheng Chen</a><sup>3</sup></span>
+      <span><a href="https://openreview.net/profile?id=~Jinlong_Wu2">Jinlong Wu</a><sup>4</sup></span>
+      <br>
+      <span><a href="https://openreview.net/profile?id=~Zixuan_Hu2">Zixuan Hu</a><sup>5</sup></span>
+      <span><a href="https://cladernyjorn.github.io">Jianke Zhang</a><sup>1</sup></span>
+      <span><a href="https://hu-yuch.github.io">Yucheng Hu</a><sup>1</sup></span>
+      <span><a href="https://gemcollector.github.io">Zhecheng Yuan</a><sup>1</sup></span>
+      <span><a href="http://hxu.rocks">Huazhe Xu</a><sup>1</sup></span>
+    </div>
+    <!-- 机构 + 校徽：校徽图片在 static/images/logos/ -->
+    <div class="affils">
+      <div class="affil"><span><sup>1</sup>Tsinghua University</span><img src="static/images/logos/tsinghua.png" alt="Tsinghua University emblem"></div>
+      <div class="affil"><span><sup>2</sup>Zhejiang University</span><img src="static/images/logos/zju.png" alt="Zhejiang University emblem"></div>
+      <div class="affil"><span><sup>3</sup>Nanyang Technological University</span><img src="static/images/logos/ntu.png" alt="Nanyang Technological University emblem"></div>
+      <div class="affil"><span><sup>4</sup>Hunan University</span><img src="static/images/logos/hnu.png" alt="Hunan University emblem"></div>
+      <div class="affil"><span><sup>5</sup>Peking University</span><img src="static/images/logos/pku.png" alt="Peking University emblem"></div>
+    </div>
+  <div class="equal">
+  <span><sup>*</sup> Equal Contribution</span>&nbsp;<span><sup>†</sup> Project Lead</span>
+</div>
+
+    <!-- 链接按钮：有链接后把 class="btn soon" 改成 class="btn"，并填 href -->
+    <div class="links">
+      <a class="btn" href="TouchBridge.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/2610.40349" title="Coming soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 9l4 6 4-6"/></svg>arXiv</a>
+      <a class="btn" href="#overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor"/></svg>Video</a>
+      <a class="btn" href="https://github.com/touchbridge2026/TouchBridge" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>Code</a>
+    </div>
+
+    <!-- 首页标注：只用人类数据微调、不用遥操数据。改文字直接改这里 -->
+    <div class="data-banner">
+      <div class="db-zero"><span class="n">0</span><span class="u">teleoperated<br>robot data</span></div>
+      <div class="db-main">
+        <div class="db-tags">
+          <span class="db-tag">Human Data Only</span>
+          <span class="db-tag contact"><i class="tdot"></i>Contact-Rich</span>
+          <span class="db-tag auto"><i class="live"></i>Fully Autonomous</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 首页 policy rollout 视频（一行 4 个）：替换 src / poster 即可 -->
+    <div class="demo-strip">
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="static/videos/rollout_flip_book.jpg">
+          <source src="static/videos/rollout_flip_book.mp4" type="video/mp4">
+        </video>
+        <figcaption>Flip Book</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="static/videos/rollout_screw_bulb_new.jpg">
+          <source src="static/videos/rollout_screw_bulb_new.mp4" type="video/mp4">
+        </video>
+        <figcaption>Screw Bulb</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="static/videos/rollout_grasp_egg_roll.jpg">
+          <source src="static/videos/rollout_grasp_egg_roll.mp4" type="video/mp4">
+        </video>
+        <figcaption>Grasp Egg Roll</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" poster="static/videos/rollout_apply_sauce.jpg">
+          <source src="static/videos/rollout_apply_sauce.mp4" type="video/mp4">
+        </video>
+        <figcaption>Apply Sauce</figcaption>
+      </figure>
+    </div>
+    <p class="demo-note">All policies are fine-tuned solely on human demonstrations.</p>
+    <div class="scroll-hint">Scroll to read ↓</div>
+  </div>
+</header>
+
+<!-- 顶部导航栏：滚动时高亮当前章节。新增章节时在 <nav> 里加一行 <a href="#章节id">名字</a> -->
+<div class="topbar" id="topbar">
+  <a class="brand" href="#top"><span class="t-touch">Touch</span><span class="t-bridge">Bridge</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="toc">Menu <span class="cur"></span></button>
+  <nav class="toc" id="toc" aria-label="Sections">
+    <a href="#overview">Overview</a>
+    <a href="#motivation">Motivation</a>
+    <a href="#method">Method</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#conclusion">Conclusion</a>
+  </nav>
+</div>
+
+<main class="article">
+<div class="col">
+
+<!-- =====================================================================
+     0. OVERVIEW / 项目介绍
+     ===================================================================== -->
+<section id="overview">
+  <p class="kicker">Overview</p>
+
+  <!-- 介绍视频：换视频时改下面的 poster 和 src（建议用新文件名，避免浏览器缓存旧视频） -->
+  <figure class="fig wide">
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="static/videos/intro_v3.jpg">
+        <source src="static/videos/intro_v3.mp4" type="video/mp4">
+      </video>
+    </div>
+  </figure>
+
+  <div class="stats">
+    <div class="stat"><div class="num">72.5%</div><div class="lbl">success with human data only<br>(vs. 77.5% teleop)</div></div>
+    <div class="stat"><div class="num">7.0×</div><div class="lbl">faster demo<br>collection</div></div>
+    <div class="stat"><div class="num">+25.0</div><div class="lbl">pts over DexPilot<br>(+42.5 over UniDex)</div></div>
+    <div class="stat"><div class="num">4.7 mm</div><div class="lbl">contact error<br>(lowest)</div></div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     1. MOTIVATION / 出发点
+     ===================================================================== -->
+<section id="motivation">
+  <p class="kicker">1 · Motivation</p>
+  <h2>Learning from human data: faithful to contact, efficient to scale</h2>
+
+  <p>
+    Human demonstrations are a fast and scalable source of manipulation experience. To train contact-rich dexterous
+    policies, they must be turned into robot data that is both <strong>faithful</strong>, reproducing the demonstrated
+    contacts, and <strong>efficient</strong>, scaling to large and diverse datasets. Existing approaches give up one
+    for the other.
+  </p>
+
+  <!-- 三种思路的对比卡片：改文字直接改这里 -->
+  <div class="tradeoff">
+    <div class="tcard">
+      <div class="tcard-h">Kinematic retargeting</div>
+      <div class="tchips"><span class="tchip no"><b>✕</b>Contact</span><span class="tchip ok"><b>✓</b>Scalable</span></div>
+      <p>Matches hand poses or fingertip positions. Fast, but contacts slip, distort or break.</p>
+    </div>
+    <div class="tcard">
+      <div class="tcard-h">Object- / simulation-based transfer</div>
+      <div class="tchips"><span class="tchip ok"><b>✓</b>Contact</span><span class="tchip no"><b>✕</b>Scalable</span></div>
+      <p>Relies on object meshes, pose estimates or simulated refinement. Faithful, but costly for every new object and task.</p>
+    </div>
+    <div class="tcard ours">
+      <div class="tcard-h"><span class="t-touch">Touch</span><span class="t-bridge">Bridge</span></div>
+      <div class="tchips"><span class="tchip ok"><b>✓</b>Contact</span><span class="tchip ok"><b>✓</b>Scalable</span></div>
+      <p>Uses measured fingertip touch as the correspondence between human and robot. No object model, no simulator.</p>
+    </div>
+  </div>
+
+  <h3>1.1 Faithful: kinematics alone does not preserve contact</h3>
+  <p>
+    Conventional retargeting matches hand poses, fingertip positions or hand-centric vectors. This works for free-space
+    motion, but fixed fingertip targets can push a contacting finger off its support region, distort the relations among
+    simultaneous contacts, or break contact altogether. Kinematically plausible motion can still be physically ineffective.
+  </p>
+
+  <h3>1.2 Efficient: fidelity should not cost scalability</h3>
+  <p>
+    Object-aware methods add hand–object geometry or physics constraints, and other pipelines refine trajectories through
+    simulation and reinforcement learning. They improve physical consistency, but need object meshes, pose estimation,
+    environment reconstruction or simulated rollouts, which is overhead that does not scale with large human datasets.
+  </p>
+
+  <h3>1.3 Key insight: contact is the bridge</h3>
+  <p class="callout">Physical contact itself provides a natural correspondence across embodiments.</p>
+  <p>
+    Tactile sensing directly reveals <em>which</em> fingertips touch, <em>where</em> contact occurs and <em>how strongly</em>
+    each region is loaded. Measured during the human demonstration, these signals constrain the transfer without object
+    reconstruction or simulation, keeping it faithful to contact and efficient at the same time.
+  </p>
+
+  <h3>1.4 Comparison with prior frameworks</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Method</th><th>High-DoF Hands</th><th>Sim-Free</th><th>No Object Pose / Geom.</th><th>Robot-Free Fine-Tuning</th></tr>
+      </thead>
+      <tbody>
+        <tr class="ours"><td>TouchBridge (ours)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>AINA</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td></tr>
+        <tr><td>HumanEgo</td><td class="n">✗</td><td class="y">✓</td><td class="n">✗</td><td class="y">✓</td></tr>
+        <tr><td>DexUMI</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+        <tr><td>ManipTrans</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+        <tr><td>TopoRetarget</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+        <tr><td>RoboPaint</td><td class="nv">–</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+        <tr><td>SPIDER</td><td class="y">✓</td><td class="n">✗</td><td class="n">✗</td><td class="y">✓</td></tr>
+        <tr><td>C2Dex</td><td class="nv">–</td><td class="n">✗</td><td class="n">✗</td><td class="nv">–</td></tr>
+        <tr><td>MotionTrans</td><td class="nv">–</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
+        <tr><td>EgoMimic</td><td class="n">✗</td><td class="y">✓</td><td class="y">✓</td><td class="n">✗</td></tr>
+      </tbody>
+      <caption>High-DoF: hands with ≥ 20 DoF. Robot-Free: fine-tuning without robot-collected demonstrations.
+        “–” means the capability has not been experimentally validated.</caption>
+    </table>
+  </div>
+</section>
+
+<!-- =====================================================================
+     2. METHOD / 方法
+     ===================================================================== -->
+<section id="method">
+  <p class="kicker">2 · Method</p>
+  <h2>How TouchBridge works</h2>
+
+  <!-- ---------- 2.1 ---------- -->
+  <h3>2.1 Human–robot vision and tactile system</h3>
+  <p class="brief">TouchBridge-Cap and the robot share the same wrist-camera viewpoint and fingertip tactile layout.</p>
+  <!-- 两张图并排：每个 <figure> 的 style="--ar: 宽/高" 控制宽度比例，使两图等高 -->
+  <div class="fig-row wide">
+    <figure style="--ar: 1.92">
+      <div class="zoom" data-zoom="2.6" data-lens="210"><img src="static/images/hardware_system_warm.png" alt="Human–robot hardware co-design" loading="lazy"></div>
+      <figcaption><b>Human–robot hardware co-design.</b> (a, b) Human demonstration and robot deployment interfaces.
+        (c, d) Matching fingertip tactile-sensor placements and wrist-camera configurations reduce the cross-embodiment
+        mismatch.</figcaption>
+    </figure>
+    <figure style="--ar: 1.56">
+      <div class="zoom" data-zoom="2.4" data-lens="210"><img src="static/images/touchbridge_cap_glove_warm.jpg" alt="TouchBridge-Cap glove" loading="lazy"></div>
+      <figcaption><b>TouchBridge-Cap glove</b> with fingertip tactile sensors and multi-face AprilTag fiducials.</figcaption>
+    </figure>
+  </div>
+
+  <!-- 稳定跟踪：Vive Tracker 的问题 vs 我们的装置。改文字直接改这里 -->
+  <h4 class="mini">Stable hand tracking</h4>
+  <div class="compare">
+    <div class="cmp cmp-bad">
+      <div class="cmp-h"><span class="cmp-ic" aria-hidden="true">✕</span>HTC Vive Tracker</div>
+      <p>Under fast hand motion or wrist flips: <b>tracking loss</b>, <b>pose jumps</b> and <b>latency</b>.</p>
+    </div>
+    <div class="cmp cmp-good">
+      <div class="cmp-h"><span class="cmp-ic" aria-hidden="true">✓</span>TouchBridge-Cap</div>
+      <p>Multi-face AprilTags tracked in the egocentric video stay visible and frame-synchronized.</p>
+    </div>
+  </div>
+  <!-- 跟踪视频 + 同步触觉曲线：左边视频（1.5 倍速），右边五指触觉力随时间变化。
+       数据在 static/data/tactile_screw_bulb.json；data-speed 必须等于视频的加速倍数 -->
+  <figure class="fig wide tac-sync" data-tactile="static/data/tactile_screw_bulb.json" data-speed="1.5">
+    <div class="tac-grid">
+      <div class="tac-video">
+        <video autoplay muted loop playsinline controls preload="metadata" poster="static/videos/touchbridge_cap_tracking.jpg?v=2">
+          <source src="static/videos/touchbridge_cap_tracking.mp4?v=2" type="video/mp4">
+        </video>
+      </div>
+      <div class="tac-panel">
+        <div class="tac-head">
+          <span class="tac-title">Right-hand fingertip force</span>
+        </div>
+        <div class="tac-plots"></div>
+      </div>
+    </div>
+  </figure>
+
+  <!-- ---------- 2.2 Tac-Retarget ----------
+       两个动画由 static/js/tacviz.js 在 <canvas data-tr="..."> 上实时绘制（示意动画，非真实数据） -->
+  <h3>2.2 Tac-Retarget: retargeting through touch</h3>
+  <p class="brief">Tac-Retarget solves for the poses and joints of both robot hands. The robot must reproduce three things from the demonstration: the human fingertip poses, <em>where</em> each fingertip touches, and <em>how</em> simultaneous contacts relate to each other. It uses fingertip touch only, with no object mesh and no pose estimate.</p>
+  <div class="tr-eq" aria-label="Tac-Retarget objective: minimise L_pose + lambda_C L_contact + lambda_G L_graph">
+    <span class="tr-min">min<sub>x<sup>R</sup>(t)</sub></span>
+    <span class="tr-term">&#8466;<sub>pose</sub></span><span class="tr-op">+</span>
+    <span class="tr-term c">&lambda;<sub>C</sub>&#8466;<sub>contact</sub></span><span class="tr-op">+</span>
+    <span class="tr-term g">&lambda;<sub>G</sub>&#8466;<sub>graph</sub></span>
+  </div>
+
+  <h4 class="mini"><span class="tr-dot c"></span>Tactile contact alignment</h4>
+  <p class="brief">Each fingertip's taxel responses define a contact patch, with a response-weighted center <i>&mu;</i> and a support of active taxels <i>X</i>. Human and robot sensors share the same taxel layout. Kinematic retargeting can match the fingertip position and still touch with the wrong part of the pad. Tac-Retarget aligns <i>&mu;</i> and <i>X</i>, so the robot touches with the same part of its fingertip as the human did.</p>
+  <figure class="fig wide tr-viz">
+    <canvas data-tr="contact" role="img" aria-label="Animation: a contact patch on the human fingertip sensor is transferred to the robot fingertip; kinematic retargeting misplaces the patch and Tac-Retarget slides it back into alignment."></canvas>
+  </figure>
+
+  <h4 class="mini mini-env"><span class="tr-dot g"></span>Contact-graph preservation <span class="env env-drag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Interactive · drag to rotate</span></h4>
+  <p class="brief">Tactile activation decides which fingertips are in contact, and these contacts form a graph whose edges link the simultaneously touching fingertips. Matching the graph's distance-weighted Laplacian coordinates keeps the contacts in the same spatial relation on the robot, and prevents the lost contacts and penetration that kinematics alone would cause.</p>
+  <figure class="fig wide tr-viz">
+    <canvas data-tr="graph" role="img" aria-label="Animation: a one-hand grasp of a light bulb forms a contact graph between the fingertips; the kinematic-only robot graph is distorted, and adding the contact-graph term restores it."></canvas>
+  </figure>
+
+  <!-- ---------- 2.3 ---------- -->
+  <h3>2.3 Human-to-robot data transformation</h3>
+  <!-- 流程图视频：人类示范 → retarget 渲染 → 真机 replay。每个任务一行，视频在 static/videos/flow/，替换同名文件或改 src/poster 即可 -->
+  <figure class="fig wide flow">
+    <div class="flow-head">
+      <span class="flow-step"><i>1</i>Human demonstration</span>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="flow-step"><i>2</i>Tac-Retarget &amp; render</span>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="flow-step"><i>3</i>Real-robot replay</span>
+    </div>
+    <div class="flow-task">Flip Book</div>
+    <div class="flow-row">
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/flip_book_human.jpg" aria-label="Flip Book – human demonstration"><source src="static/videos/flow/flip_book_human.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/flip_book_render.jpg" aria-label="Flip Book – retargeted and rendered"><source src="static/videos/flow/flip_book_render.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/flip_book_replay.jpg" aria-label="Flip Book – real-robot replay"><source src="static/videos/flow/flip_book_replay.mp4" type="video/mp4"></video>
+    </div>
+    <div class="flow-task">Screw Bulb</div>
+    <div class="flow-row">
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/screw_bulb_human.jpg" aria-label="Screw Bulb – human demonstration"><source src="static/videos/flow/screw_bulb_human.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/screw_bulb_render.jpg" aria-label="Screw Bulb – retargeted and rendered"><source src="static/videos/flow/screw_bulb_render.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/screw_bulb_replay.jpg" aria-label="Screw Bulb – real-robot replay"><source src="static/videos/flow/screw_bulb_replay.mp4" type="video/mp4"></video>
+    </div>
+    <div class="flow-task">Grasp Egg Roll</div>
+    <div class="flow-row">
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/grasp_egg_roll_human.jpg" aria-label="Grasp Egg Roll – human demonstration"><source src="static/videos/flow/grasp_egg_roll_human.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/grasp_egg_roll_render.jpg" aria-label="Grasp Egg Roll – retargeted and rendered"><source src="static/videos/flow/grasp_egg_roll_render.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/grasp_egg_roll_replay.jpg" aria-label="Grasp Egg Roll – real-robot replay"><source src="static/videos/flow/grasp_egg_roll_replay.mp4" type="video/mp4"></video>
+    </div>
+    <div class="flow-task">Apply Sauce</div>
+    <div class="flow-row">
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/apply_sauce_human.jpg" aria-label="Apply Sauce – human demonstration"><source src="static/videos/flow/apply_sauce_human.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/apply_sauce_render_v2.jpg" aria-label="Apply Sauce – retargeted and rendered"><source src="static/videos/flow/apply_sauce_render_v2.mp4" type="video/mp4"></video>
+      <span class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="static/videos/flow/apply_sauce_replay.jpg" aria-label="Apply Sauce – real-robot replay"><source src="static/videos/flow/apply_sauce_replay.mp4" type="video/mp4"></video>
+    </div>
+  </figure>
+</section>
+
+<!-- =====================================================================
+     3. EXPERIMENTS / 实验
+     ===================================================================== -->
+<section id="experiments">
+  <p class="kicker">3 · Experiments</p>
+  <h2>Does it work on a real robot?</h2>
+
+  <!-- ---------- 3.1 ---------- -->
+  <h3>3.1 Human-derived vs. teleoperated robot data</h3>
+  <div class="headline">
+    <div class="hl-item">
+      <div class="hl-pair">
+        <div class="hl-stack"><span class="hl-ours">72.5%</span><span class="hl-tag hl-tag-ours">Human-derived data only</span></div>
+        <span class="hl-vs">vs</span>
+        <div class="hl-stack"><span class="hl-ref">77.5%</span><span class="hl-tag">Teleoperated robot data</span></div>
+      </div>
+      <div class="hl-claim"><span class="hl-pill">Only 5 pts lower</span>Human-derived data nearly matches teleoperation in policy success, with zero robot demonstrations collected.</div>
+    </div>
+    <div class="hl-item">
+      <div class="hl-num"><span class="hl-ours">7.0×</span></div>
+      <div class="hl-lbl">faster demonstration collection (11.7 s vs. 81.7 s per demo)</div>
+    </div>
+  </div>
+
+  <!-- 动态柱状图：数据写在 data-chart 里（JSON），改数字直接改这里；动画由 static/js/main.js 生成 -->
+  <figure class="fig wide bars-fig">
+    <div class="bars-legend">
+      <span><i class="sw sw-1"></i>Human-derived (ours)</span>
+      <span><i class="sw sw-2"></i>Teleoperated</span>
+    </div>
+    <div class="bars-panels">
+      <div class="bar-chart" data-chart='{"title":"(a) Action replay","ylabel":"Replay success (%)","unit":"%","max":100,"ticks":[0,25,50,75,100],"groups":["Apply Sauce","Screw Bulb","Flip Book","Grasp Egg Roll","Average"],"series":[[75,85,100,90,87.5]]}'></div>
+      <div class="bar-chart" data-chart='{"title":"(b) Policy learning","ylabel":"Policy success (%)","unit":"%","max":100,"ticks":[0,25,50,75,100],"groups":["Apply Sauce","Screw Bulb","Flip Book","Grasp Egg Roll","Average"],"series":[[55,70,90,75,72.5],[60,75,90,85,77.5]]}'></div>
+      <div class="bar-chart" data-chart='{"title":"(c) Collection efficiency","ylabel":"Time per successful demo (s)","unit":" s","max":150,"ticks":[0,30,60,90,120,150],"groups":["Apply Sauce","Screw Bulb","Flip Book","Grasp Egg Roll","Average"],"series":[[14.1,16.0,8.5,8.3,11.7],[80.5,119.5,59.1,67.7,81.7]],"ann":["5.7×","7.5×","6.9×","8.1×","7.0×"]}'></div>
+    </div>
+  </figure>
+
+  <!-- ---------- 3.2 ---------- -->
+  <h3>3.2 Tac-Retarget vs. kinematic retargeting</h3>
+  <h4 class="mini mini-env">Contact preservation <span class="env env-sim"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Simulation</span></h4>
+  <!-- 方法对比图（来自论文 retarget_vis）：图片在 static/images/retarget/；每格的圈由 style 里的 --rx/--ry（圆心）和 --rr（直径）控制 -->
+  <figure class="fig wide rv-fig">
+  <div class="rv-scroll">
+  <div class="rv-grid">
+    <div class="rv-corner">Method</div>
+    <div class="rv-task"><span class="rv-letter">a</span>Flip Book</div>
+    <div class="rv-task"><span class="rv-letter">b</span>Screw Bulb</div>
+    <div class="rv-task"><span class="rv-letter">c</span>Apply Sauce</div>
+    <div class="rv-task"><span class="rv-letter">d</span>Grasp Egg Roll</div>
+    <div class="rv-method ours"><b>Tac-Retarget</b><span>Ours</span></div>
+    <div class="rv-cell ours ok" style="--rx:33.2%;--ry:46.7%;--rr:18.5%;--d:0ms">
+      <div class="rv-img"><img src="static/images/retarget/flip_book_ours.webp" alt="Flip Book, Tac-Retarget (Ours): Correct" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✓</i>Correct</div>
+    </div>
+    <div class="rv-cell ours ok" style="--rx:31.3%;--ry:63.3%;--rr:19.9%;--d:45ms">
+      <div class="rv-img"><img src="static/images/retarget/screw_bulb_ours.webp" alt="Screw Bulb, Tac-Retarget (Ours): Correct" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✓</i>Correct</div>
+    </div>
+    <div class="rv-cell ours ok" style="--rx:58.1%;--ry:42.0%;--rr:17.7%;--d:90ms">
+      <div class="rv-img"><img src="static/images/retarget/apply_sauce_ours.webp" alt="Apply Sauce, Tac-Retarget (Ours): Correct" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✓</i>Correct</div>
+    </div>
+    <div class="rv-cell ours ok" style="--rx:52.8%;--ry:58.5%;--rr:23.0%;--d:135ms">
+      <div class="rv-img"><img src="static/images/retarget/grasp_egg_roll_ours.webp" alt="Grasp Egg Roll, Tac-Retarget (Ours): Correct" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✓</i>Correct</div>
+    </div>
+    <div class="rv-method"><b>Tac-Retarget</b><span>kinematic only</span></div>
+    <div class="rv-cell bad" style="--rx:33.8%;--ry:46.7%;--rr:18.5%;--d:180ms">
+      <div class="rv-img"><img src="static/images/retarget/flip_book_kinematic.webp" alt="Flip Book, Tac-Retarget (kinematic only): No Contact" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>No Contact</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:31.2%;--ry:61.8%;--rr:19.9%;--d:225ms">
+      <div class="rv-img"><img src="static/images/retarget/screw_bulb_kinematic.webp" alt="Screw Bulb, Tac-Retarget (kinematic only): No Contact" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>No Contact</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:54.4%;--ry:39.4%;--rr:17.7%;--d:270ms">
+      <div class="rv-img"><img src="static/images/retarget/apply_sauce_kinematic.webp" alt="Apply Sauce, Tac-Retarget (kinematic only): No Contact" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>No Contact</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:48.1%;--ry:64.1%;--rr:23.0%;--d:315ms">
+      <div class="rv-img"><img src="static/images/retarget/grasp_egg_roll_kinematic.webp" alt="Grasp Egg Roll, Tac-Retarget (kinematic only): No Contact" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>No Contact</div>
+    </div>
+    <div class="rv-method"><b>DexPilot</b></div>
+    <div class="rv-cell bad" style="--rx:48.1%;--ry:60.6%;--rr:18.5%;--d:360ms">
+      <div class="rv-img"><img src="static/images/retarget/flip_book_dexpilot.webp" alt="Flip Book, DexPilot: Penetration" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Penetration</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:34.2%;--ry:69.3%;--rr:19.9%;--d:405ms">
+      <div class="rv-img"><img src="static/images/retarget/screw_bulb_dexpilot.webp" alt="Screw Bulb, DexPilot: Misplaced" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Misplaced</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:54.4%;--ry:65.1%;--rr:17.7%;--d:450ms">
+      <div class="rv-img"><img src="static/images/retarget/apply_sauce_dexpilot.webp" alt="Apply Sauce, DexPilot: Penetration" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Penetration</div>
+    </div>
+    <div class="rv-cell ok" style="--rx:48.1%;--ry:69.9%;--rr:23.0%;--d:495ms">
+      <div class="rv-img"><img src="static/images/retarget/grasp_egg_roll_dexpilot.webp" alt="Grasp Egg Roll, DexPilot: Correct" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✓</i>Correct</div>
+    </div>
+    <div class="rv-method"><b>UniDex</b></div>
+    <div class="rv-cell bad" style="--rx:48.1%;--ry:55.9%;--rr:18.5%;--d:540ms">
+      <div class="rv-img"><img src="static/images/retarget/flip_book_unidex.webp" alt="Flip Book, UniDex: Penetration" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Penetration</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:43.9%;--ry:69.6%;--rr:19.9%;--d:585ms">
+      <div class="rv-img"><img src="static/images/retarget/screw_bulb_unidex.webp" alt="Screw Bulb, UniDex: Penetration" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Penetration</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:56.0%;--ry:58.9%;--rr:17.7%;--d:630ms">
+      <div class="rv-img"><img src="static/images/retarget/apply_sauce_unidex.webp" alt="Apply Sauce, UniDex: Penetration" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Penetration</div>
+    </div>
+    <div class="rv-cell bad" style="--rx:41.9%;--ry:72.4%;--rr:23.0%;--d:675ms">
+      <div class="rv-img"><img src="static/images/retarget/grasp_egg_roll_unidex.webp" alt="Grasp Egg Roll, UniDex: Penetration" loading="lazy" width="760" height="535"><i class="rv-ring" aria-hidden="true"></i></div>
+      <div class="rv-verdict"><i>✕</i>Penetration</div>
+    </div>
+  </div>
+  </div>
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Method</th><th>Contact error (mm) ↓</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>Tac-Retarget (<b>Ours</b>)</td><td>4.667</td></tr>
+        <tr><td>DexPilot</td><td>6.354</td></tr>
+        <tr><td>UniDex</td><td>7.715</td></tr>
+        <tr><td>Tac-Retarget w/o contact graph</td><td>6.659</td></tr>
+        <tr><td>Tac-Retarget w/o contact alignment</td><td>7.071</td></tr>
+        <tr><td>Tac-Retarget (kinematic only)</td><td>7.540</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4 class="mini mini-env">Downstream policy performance <span class="env env-real"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h8M9 20v-5l5-5M14 10l3-3M17 7l2 2M14 10l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="15" r="1.6" fill="currentColor"/></svg>Real robot</span></h4>
+  <!-- 横向条形卡片：数据写在 data-rank 里（JSON），第一个方法为 Ours；frames 为每个任务的四帧流程图（static/images/tasks/） -->
+  <div class="rank-cards wide" data-rank='{"methods":["Tac-Retarget (Ours)","w/o contact graph","w/o contact alignment","Kinematic only","DexPilot","UniDex"],"split":4,"ref":4,"refName":"DexPilot","tasks":[{"name":"Average","values":[72.5,48.8,43.8,38.8,47.5,30.0]},{"name":"Flip Book","values":[90,70,60,55,60,40],"frames":["static/images/tasks/flip_book_1.jpg","static/images/tasks/flip_book_2.jpg","static/images/tasks/flip_book_3.jpg","static/images/tasks/flip_book_4.jpg"]},{"name":"Screw Bulb","values":[70,45,40,40,35,15],"frames":["static/images/tasks/screw_bulb_1.jpg","static/images/tasks/screw_bulb_2.jpg","static/images/tasks/screw_bulb_3.jpg","static/images/tasks/screw_bulb_4.jpg"]},{"name":"Grasp Egg Roll","values":[75,55,45,40,55,40],"frames":["static/images/tasks/grasp_egg_roll_1.jpg","static/images/tasks/grasp_egg_roll_2.jpg","static/images/tasks/grasp_egg_roll_3.jpg","static/images/tasks/grasp_egg_roll_4.jpg"]},{"name":"Apply Sauce","values":[55,25,30,20,40,25],"frames":["static/images/tasks/apply_sauce_1.jpg","static/images/tasks/apply_sauce_2.jpg","static/images/tasks/apply_sauce_3.jpg","static/images/tasks/apply_sauce_4.jpg"]}]}'></div>
+</section>
+
+<!-- =====================================================================
+     4. CONCLUSION / 总结
+     ===================================================================== -->
+<section id="conclusion">
+  <p class="kicker">4 · Conclusion</p>
+  <h2>Takeaways</h2>
+  <p>
+    TouchBridge is a hardware–software co-designed framework for learning contact-rich dexterous manipulation without
+    task-specific robot demonstrations. TouchBridge-Cap makes human data collection fast, and Tac-Retarget transfers
+    motion while preserving contact — producing robot-domain data without object meshes, object-pose estimates or
+    simulation-based refinement. With 7.0× faster collection and policy success close to that obtained from
+    robot-collected data, we hope TouchBridge offers a practical path to scale robot learning from human demonstrations.
+  </p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  © 2026 TouchBridge authors. This page is open source — feel free to borrow the template.
+</footer>
+
+<script defer src="static/js/main.js?v=31"></script>
+<script defer src="static/js/handgl.js?v=6"></script>
+<script defer src="static/js/tacviz.js?v=21"></script>
+</body>
+</html>
