@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 字体：正文 Source Sans 3，标题 Newsreader（衬线），图注用等宽字体 -->
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=47">
+  <link rel="stylesheet" href="static/css/style.css?v=48">
 </head>
 <body>
 
@@ -121,6 +121,7 @@
     <a href="#method">Method</a>
     <a href="#experiments">Experiments</a>
     <a href="#conclusion">Conclusion</a>
+    <a href="#citation">Citation</a>
   </nav>
 </div>
 
@@ -507,6 +508,24 @@
   </p>
 </section>
 
+<!-- =====================================================================
+     5. CITATION / 引用
+     ===================================================================== -->
+<section id="citation">
+  <p class="kicker">5 · Citation</p>
+  <div class="bib-head">
+    <h2>BibTeX</h2>
+    <button class="btn bib-copy" type="button" data-target="bibtex" aria-live="polite">Copy BibTeX</button>
+  </div>
+  <pre class="bib" id="bibtex"><code>@article{zhang2026touchbridge,
+  title   = {TouchBridge: Tactile-Conditioned Human-to-Robot Transfer for Dexterous Manipulation},
+  author  = {Zhang, Haozhe and Zhang, Gu and Zou, Zirui and Chen, Yuzheng and Wu, Jinlong and
+             Hu, Zixuan and Zhang, Jianke and Hu, Yucheng and Yuan, Zhecheng and Xu, Huazhe},
+  journal = {arXiv preprint arXiv:2610.40349},
+  year    = {2026}
+}</code></pre>
+</section>
+
 </div>
 </main>
 
@@ -514,6 +533,28 @@
   © 2026 TouchBridge authors. This page is open source — feel free to borrow the template.
 </footer>
 
+<script>
+  // Copy BibTeX button
+  document.querySelectorAll(".bib-copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = document.getElementById(btn.dataset.target).innerText;
+      var done = function (ok) {
+        btn.textContent = ok ? "Copied!" : "Press Ctrl/Cmd+C";
+        setTimeout(function () { btn.textContent = "Copy BibTeX"; }, 1600);
+      };
+      var fallback = function () {
+        var range = document.createRange();
+        range.selectNodeContents(document.getElementById(btn.dataset.target));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+        var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+        done(ok);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    });
+  });
+</script>
 <script defer src="static/js/main.js?v=31"></script>
 <script defer src="static/js/handgl.js?v=6"></script>
 <script defer src="static/js/tacviz.js?v=21"></script>
